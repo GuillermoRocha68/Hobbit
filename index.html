@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hobbit — English Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0b07;
+    --bg2: #16120c;
+    --bg3: #1e1810;
+    --card: #1a1508;
+    --gold: #c9a84c;
+    --gold2: #e8c96a;
+    --gold3: #f5e4a0;
+    --ember: #b84a1a;
+    --ember2: #e06030;
+    --green: #2d4a1e;
+    --green2: #4a7a2e;
+    --text: #e8dcc0;
+    --text2: #a89870;
+    --border: #3a2e18;
+    --correct: #3a6a20;
+    --incorrect: #7a1a10;
+    --shadow: 0 4px 32px rgba(0,0,0,0.7);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(184,74,26,0.05) 0%, transparent 60%);
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, transparent 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '⬡';
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; color: var(--gold); opacity: 0.4; letter-spacing: 24px;
+  }
+  header h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--gold2);
+    text-shadow: 0 0 40px rgba(201,168,76,0.4), 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  header p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--text2);
+    font-size: 1.05rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,11,7,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav a {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.25s;
+    letter-spacing: 1px;
+  }
+  nav a:hover {
+    color: var(--gold2);
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .section {
+    margin-bottom: 60px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .section-header {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.04) 100%);
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-header .num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    opacity: 0.6;
+    line-height: 1;
+  }
+  .section-header h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: var(--gold2);
+    letter-spacing: 1px;
+  }
+
+  .section-body { padding: 32px; }
+
+  /* VIDEO */
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .video-wrap video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* SHOW/HIDE BUTTON */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold2);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    margin-bottom: 16px;
+  }
+  .toggle-btn:hover {
+    background: rgba(201,168,76,0.1);
+    box-shadow: 0 0 16px rgba(201,168,76,0.2);
+  }
+  .passage-text {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--text);
+    background: rgba(0,0,0,0.3);
+    padding: 24px;
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    opacity: 0.95;
+  }
+  .hidden { display: none; }
+
+  /* QUIZ */
+  .quiz-q {
+    margin-bottom: 28px;
+    padding: 20px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  .quiz-q p {
+    font-family: 'IM Fell English', serif;
+    font-weight: 600;
+    color: var(--gold3);
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+  .quiz-q label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    transition: background 0.2s;
+    font-size: 0.95rem;
+  }
+  .quiz-q label:hover { background: rgba(201,168,76,0.07); }
+  .quiz-q input[type=radio] { accent-color: var(--gold); margin-top: 4px; flex-shrink: 0; }
+  .quiz-q .feedback {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-style: italic;
+    padding: 8px 12px;
+    border-radius: 2px;
+    display: none;
+  }
+  .quiz-q.correct .feedback { display: block; background: rgba(58,106,32,0.3); color: #90d060; border: 1px solid var(--correct); }
+  .quiz-q.wrong .feedback { display: block; background: rgba(122,26,16,0.3); color: #f08070; border: 1px solid var(--incorrect); }
+
+  .action-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--ember) 100%);
+    color: #0e0b07;
+    border: none;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    padding: 12px 28px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    margin-top: 16px;
+  }
+  .action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+
+  .score-display {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold2);
+    font-size: 0.85rem;
+    text-align: center;
+    display: none;
+  }
+
+  /* ACTIVITY 2 — CLOZE DROPDOWN */
+  .cloze-text {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.97rem;
+    line-height: 2.1;
+    color: var(--text);
+  }
+  .cloze-text select {
+    background: var(--bg3);
+    color: var(--gold2);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    vertical-align: baseline;
+  }
+  .cloze-text select:focus { outline: none; border-color: var(--gold2); }
+  .cloze-text select.correct-pick { border-color: #90d060; background: rgba(58,106,32,0.2); color: #90d060; }
+  .cloze-text select.wrong-pick { border-color: #f08070; background: rgba(122,26,16,0.2); color: #f08070; }
+  .cloze-score { margin-top: 14px; font-family: 'Cinzel Decorative', serif; font-size: 0.8rem; color: var(--gold2); display: none; }
+
+  /* ACTIVITY 3 — SENTENCE SCRAMBLE */
+  .scramble-item {
+    margin-bottom: 28px;
+    padding: 18px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .scramble-item .num-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    color: var(--text2);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    min-height: 40px;
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 2px;
+    border: 1px dashed var(--border);
+  }
+  .word-token {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--gold);
+    color: var(--gold3);
+    padding: 5px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .word-token:hover { background: rgba(201,168,76,0.22); transform: translateY(-1px); }
+  .word-token.placed { background: rgba(74,122,46,0.2); border-color: var(--green2); color: #90d060; }
+  .answer-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+  .answer-area .word-token { background: rgba(74,122,46,0.15); border-color: var(--green2); color: #a0d080; }
+  .scramble-item .check-msg {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-style: italic;
+    display: none;
+    padding: 6px 10px;
+    border-radius: 2px;
+  }
+  .speak-btn {
+    background: transparent;
+    border: 1px solid var(--text2);
+    color: var(--text2);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.82rem;
+    padding: 5px 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .speak-btn:hover { border-color: var(--gold); color: var(--gold2); }
+
+  /* ACTIVITY 4 — WRITING */
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    padding: 16px;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { outline: none; border-color: var(--gold); }
+  .word-count {
+    font-size: 0.82rem;
+    color: var(--text2);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .word-count.ok { color: #90d060; }
+  .feedback-box {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 0.93rem;
+    line-height: 1.8;
+    display: none;
+  }
+  .feedback-box h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.8rem;
+    color: var(--gold2);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .feedback-item {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 2px;
+    border-left: 3px solid;
+  }
+  .feedback-item.error { border-color: #f08070; background: rgba(122,26,16,0.2); }
+  .feedback-item.ok { border-color: #90d060; background: rgba(58,106,32,0.2); }
+  .feedback-item.tip { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .loading-dot { display: inline-block; animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* Divider ornament */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    opacity: 0.4;
+    font-size: 1rem;
+    letter-spacing: 12px;
+    margin: 8px 0 24px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Hobbit</h1>
+  <p>An Unexpected Journey Through English</p>
+</header>
+
+<nav>
+  <a href="#video">📽 Video</a>
+  <a href="#quiz">❓ Quiz</a>
+  <a href="#cloze">📝 Cloze</a>
+  <a href="#scramble">🔀 Sentences</a>
+
+</nav>
+
+<main>
+
+  <!-- ══════════════════════════════ VIDEO + TEXT ══════════════════════════════ -->
+  <section class="section" id="video">
+    <div class="section-header">
+      <span class="num">I</span>
+      <h2>The Story — Video & Text</h2>
+    </div>
+    <div class="section-body">
+      <div class="video-wrap">
+        <video controls>
+          <source src="Hobbit.mp4" type="video/mp4">
+          Your browser does not support the video element.
+        </video>
+      </div>
+      <button class="toggle-btn" onclick="toggleText(this)">
+        <span class="arrow">▼</span> SHOW STORY TEXT
+      </button>
+      <div class="passage-text hidden" id="storyText">
+        In a hole in the ground, there lived a hobbit. Not a nasty, dirty, wet hole, but a hobbit hole, and that means comfort. This hobbit was named Bilbo Baggins, and he lived a quiet, unadventurous life in the Shire until the day the wizard Gandalf came knocking on his door. Gandalf proposed an adventure, much to Bilbo's dismay. Soon after, thirteen dwarves, led by the noble Thorin Oakenshield, arrived at Bilbo's door. Overwhelmed but hospitable, Bilbo hosted them, and they spoke of reclaiming their home, the Lonely Mountain, from the dragon Smaug. Bilbo, initially reluctant, was eventually persuaded to join as a burglar, drawn by the promise of adventure and treasure.
+        <br><br>
+        The journey began, and Bilbo quickly realized the perils of the outside world. They encountered trolls, which Gandalf outwitted, allowing the party to acquire the trolls' treasure, including a pair of enchanted swords. Bilbo's sword, small and perfect for a hobbit, he named Sting. Traveling through the lands of Rivendell, they sought counsel from Elrond, the wise elf lord. Elrond revealed the secret moon letters on Thorin's map, showing a hidden passage into the Lonely Mountain.
+        <br><br>
+        The path was treacherous, taking them through the Misty Mountains. While sheltering in a cave, the party was captured by goblins. In the chaos, Bilbo was separated and stumbled upon a creature named Gollum. They played a game of riddles, with Bilbo's life at stake. Bilbo, winning the game, discovered a precious ring that made its wearer invisible. Using the ring, Bilbo escaped, reuniting with the dwarves who had been rescued by Gandalf.
+        <br><br>
+        The company encountered more challenges as they ventured into the Mirkwood Forest. Here, Gandalf departed on urgent business, leaving them with warnings to stay on the path and avoid the Enchanted River. The forest was dark, eerie, and full of spiders. Bilbo proved his bravery and resourcefulness by saving the dwarves from the spiders using Sting. However, the troubles were far from over. The party was then captured by wood elves. Bilbo, using his ring, remained unseen and discovered the elves' weakness for wine. He devised a plan, freeing the dwarves from the elves' dungeons by hiding them in barrels, which were then floated down the river to Laketown.
+        <br><br>
+        Arriving at Laketown, the humans, descendants of the original people of Dale, welcomed the company, believing in an old prophecy that the return of the king under the mountain would bring prosperity. Bilbo and the dwarves rested, resupplied, and gained the support of the Laketown people.
+        <br><br>
+        Upon reaching the mountain, they discovered the hidden door, as foretold by the map's moon letters. Bilbo, the designated burglar, was tasked with entering the mountain. Inside, he encountered the awe-inspiring and terrifying Smaug, a creature of legend sleeping amidst mountains of gold. Using his wit and the power of the One Ring to remain unseen, Bilbo conversed with Smaug, unwittingly revealing information about Laketown. Smaug, cunning and wrathful, decided to unleash his fiery wrath upon the unsuspecting town.
+        <br><br>
+        Meanwhile, Gandalf uncovered a sinister plot involving the necromancer at Dol Guldur. Back in Laketown, Bard the Bowman, a descendant of the Lords of Dale, discovered his ancestral black arrow, the only weapon capable of piercing the dragon's scales. Smaug attacked Laketown with fury, breathing fire and causing destruction. In a heroic effort, Bard struck Smaug in his only vulnerable spot — a missing scale on his underbelly. The mighty dragon fell from the sky, crashing into the lake and bringing an end to his reign of terror.
+        <br><br>
+        The death of Smaug brought new troubles. Various factions, including men from Laketown, elves from Mirkwood led by King Thranduil, and dwarves from the Iron Hills led by Dáin, gathered at the Lonely Mountain, each laying claim to a share of the treasure. Thorin, consumed by dragon sickness and obsessed with the fabled Arkenstone, refused to share. This greed and stubbornness led to a standoff. Bilbo, caught in the middle, secretly gave the Arkenstone to Bard and Thranduil as a bargaining chip to avert war.
+        <br><br>
+        A greater danger loomed: Azog the Defiler led a vast army of orcs and goblins toward the Lonely Mountain. Gandalf arrived to warn all parties. The elves, men, and dwarves formed an alliance, and the Battle of the Five Armies ensued — a colossal and brutal conflict. Thorin, overcoming his madness, joined the battle and led a charge that shifted its course. He confronted Azog in a final showdown, mortally wounding the orc but being gravely injured himself. Fíli and Kíli, Thorin's nephews, met their end defending him. The eagles arrived, along with Beorn in bear form, turning the tide in favor of the Free Peoples.
+        <br><br>
+        Thorin, on his deathbed, reconciled with Bilbo, expressing regret for his actions and praising Bilbo's bravery and wisdom. In the aftermath, Bilbo returned to the Shire, forever changed by his adventures. He treasured his memories and friendships, particularly with Gandalf and the dwarves. The Hobbit concludes with Bilbo Baggins — once a simple hobbit, now a seasoned adventurer — reflecting on his journey and the lessons learned about bravery, loyalty, and the complexity of the world beyond his hobbit home.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ QUIZ ══════════════════════════════ -->
+  <section class="section" id="quiz">
+    <div class="section-header">
+      <span class="num">II</span>
+      <h2>Comprehension Quiz — 10 Questions</h2>
+    </div>
+    <div class="section-body">
+      <div class="ornament">✦ ✦ ✦</div>
+      <div id="quizForm"></div>
+      <button class="action-btn" onclick="checkQuiz()">CHECK ANSWERS</button>
+      <div class="score-display" id="quizScore"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ CLOZE ══════════════════════════════ -->
+  <section class="section" id="cloze">
+    <div class="section-header">
+      <span class="num">III</span>
+      <h2>Activity 2 — Gap-Fill Opinion Text (B2)</h2>
+    </div>
+    <div class="section-body">
+      <p style="color:var(--text2);font-style:italic;margin-bottom:20px;font-size:0.92rem;">Select the missing word from each dropdown to complete the opinion text.</p>
+      <div class="cloze-text" id="clozeText"></div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="action-btn" onclick="checkCloze()">CHECK ANSWERS</button>
+        <button class="toggle-btn" onclick="resetCloze()" style="margin:0">↺ RESET</button>
+      </div>
+      <div class="cloze-score" id="clozeScore"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SCRAMBLE ══════════════════════════════ -->
+  <section class="section" id="scramble">
+    <div class="section-header">
+      <span class="num">IV</span>
+      <h2>Activity 3 — Sentence Scramble (B2)</h2>
+    </div>
+    <div class="section-body">
+      <p style="color:var(--text2);font-style:italic;margin-bottom:24px;font-size:0.92rem;">Click the words in the correct order to form a sentence. Click a placed word to return it. Then press 🔊 to hear the correct sentence.</p>
+      <div id="scrambleContainer"></div>
+      <button class="action-btn" style="margin-top:8px" onclick="checkAllScramble()">CHECK ALL SENTENCES</button>
+    </div>
+  </section>
+
+
+
+</main>
+
+<script>
+/* ════════════════════════════ TOGGLE TEXT ════════════════════════════ */
+function toggleText(btn) {
+  const text = document.getElementById('storyText');
+  const arrow = btn.querySelector('.arrow');
+  if (text.classList.contains('hidden')) {
+    text.classList.remove('hidden');
+    btn.innerHTML = '<span class="arrow">▲</span> HIDE STORY TEXT';
+  } else {
+    text.classList.add('hidden');
+    btn.innerHTML = '<span class="arrow">▼</span> SHOW STORY TEXT';
+  }
+}
+
+/* ════════════════════════════ QUIZ DATA ════════════════════════════ */
+const quizData = [
+  {
+    q: "1. What was Bilbo Baggins's role in the company of dwarves?",
+    opts: ["Wizard", "Warrior", "Burglar", "Map-maker"],
+    ans: 2,
+    fb: "Correct! Bilbo was hired as the company's burglar.",
+    fwrong: "Not quite. Bilbo's role was that of a burglar, chosen by Gandalf and Thorin."
+  },
+  {
+    q: "2. What is the name of the small sword Bilbo found in the trolls' hoard?",
+    opts: ["Glamdring", "Orcrist", "Sting", "Andúril"],
+    ans: 2,
+    fb: "Correct! Bilbo named his small elvish blade Sting.",
+    fwrong: "Not quite. The sword Bilbo found and named was called Sting."
+  },
+  {
+    q: "3. What game did Bilbo play against Gollum to win his freedom?",
+    opts: ["Chess", "Riddles", "Dice", "Cards"],
+    ans: 1,
+    fb: "Correct! They played a game of riddles, with Bilbo's life at stake.",
+    fwrong: "Not quite. Bilbo and Gollum played a game of riddles under the mountain."
+  },
+  {
+    q: "4. What magical property did the ring Bilbo found have?",
+    opts: ["It granted strength", "It made the wearer invisible", "It allowed flight", "It gave wisdom"],
+    ans: 1,
+    fb: "Correct! The One Ring made its wearer invisible.",
+    fwrong: "Incorrect. The ring Bilbo found in Gollum's cave made its wearer invisible."
+  },
+  {
+    q: "5. Who revealed the secret moon letters on Thorin's map?",
+    opts: ["Gandalf", "Bilbo", "Elrond", "Thranduil"],
+    ans: 2,
+    fb: "Correct! Elrond, the wise elf lord of Rivendell, read the moon letters.",
+    fwrong: "Not quite. It was Elrond, the lord of Rivendell, who revealed the moon letters."
+  },
+  {
+    q: "6. How did Bilbo free the dwarves from the wood elves' dungeon?",
+    opts: ["He fought the guards", "He used magic", "He hid them in barrels", "He bribed the elves"],
+    ans: 2,
+    fb: "Correct! Bilbo hid each dwarf in a barrel and floated them down the river.",
+    fwrong: "Not quite. Bilbo's clever plan was to hide the dwarves in empty barrels."
+  },
+  {
+    q: "7. What was Bard the Bowman's unique weapon against Smaug?",
+    opts: ["A magic spear", "A black arrow", "A silver sword", "An elvish bow"],
+    ans: 1,
+    fb: "Correct! Bard used a hereditary black arrow to slay the dragon.",
+    fwrong: "Not quite. Bard used his ancestral black arrow to find and pierce Smaug's weak spot."
+  },
+  {
+    q: "8. What is 'dragon sickness' as shown in the story?",
+    opts: ["A fatal disease spread by dragons", "Greed and obsession caused by dragon treasure", "Fear of dragons", "A magical curse"],
+    ans: 1,
+    fb: "Correct! Dragon sickness is the greed and obsession that overwhelms those near great treasure.",
+    fwrong: "Not quite. Dragon sickness refers to the madness of greed that consumed Thorin near the treasure."
+  },
+  {
+    q: "9. What did Bilbo do with the Arkenstone to try to prevent war?",
+    opts: ["He destroyed it", "He hid it in the mountain", "He gave it to Bard and Thranduil as a bargaining chip", "He kept it for himself"],
+    ans: 2,
+    fb: "Correct! Bilbo secretly gave the Arkenstone to Bard and Thranduil, hoping to avert conflict.",
+    fwrong: "Incorrect. Bilbo gave the Arkenstone to Bard and Thranduil to use as a bargaining chip for peace."
+  },
+  {
+    q: "10. How does The Hobbit end for Bilbo?",
+    opts: ["He stays in the Lonely Mountain with the treasure", "He becomes King of the Shire", "He returns home to the Shire, changed by his experiences", "He remains with the dwarves as their leader"],
+    ans: 2,
+    fb: "Correct! Bilbo returns home a changed hobbit, wiser and more adventurous than before.",
+    fwrong: "Not quite. Bilbo returns to the Shire, forever changed by the adventure."
+  }
+];
+
+function buildQuiz() {
+  const form = document.getElementById('quizForm');
+  quizData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'qq' + i;
+    let opts = item.opts.map((o, j) => `
+      <label><input type="radio" name="q${i}" value="${j}"> ${o}</label>
+    `).join('');
+    div.innerHTML = `<p>${item.q}</p>${opts}<div class="feedback"></div>`;
+    form.appendChild(div);
+  });
+}
+buildQuiz();
+
+function checkQuiz() {
+  let score = 0;
+  quizData.forEach((item, i) => {
+    const qDiv = document.getElementById('qq' + i);
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = qDiv.querySelector('.feedback');
+    qDiv.classList.remove('correct', 'wrong');
+    if (!selected) {
+      qDiv.classList.add('wrong');
+      fb.textContent = 'Please select an answer.';
+      return;
+    }
+    if (parseInt(selected.value) === item.ans) {
+      score++;
+      qDiv.classList.add('correct');
+      fb.textContent = '✓ ' + item.fb;
+    } else {
+      qDiv.classList.add('wrong');
+      fb.textContent = '✗ ' + item.fwrong;
+    }
+  });
+  const scoreEl = document.getElementById('quizScore');
+  scoreEl.style.display = 'block';
+  scoreEl.textContent = `Your score: ${score} / ${quizData.length}`;
+}
+
+/* ════════════════════════════ CLOZE DATA ════════════════════════════ */
+// Opinion text with every ~10th word removed. Segments: [text, null=gap with options & answer]
+const clozeSegments = [
+  { t: "The Hobbit by J.R.R. Tolkien is, in my " },
+  { gap: true, opts: ["opinion","mind","thought","view"], ans: "opinion", hint: "I" },
+  { t: ", one of the most " },
+  { gap: true, opts: ["remarkable","ordinary","boring","short"], ans: "remarkable", hint: "II" },
+  { t: " works of fantasy literature ever written. Tolkien crafts a world that feels both magical and " },
+  { gap: true, opts: ["real","false","distant","ugly"], ans: "real", hint: "III" },
+  { t: ", drawing readers into the Shire and beyond with extraordinary " },
+  { gap: true, opts: ["skill","luck","speed","force"], ans: "skill", hint: "IV" },
+  { t: ". The story follows Bilbo Baggins, an unlikely hero who is thrust into an adventure far beyond his " },
+  { gap: true, opts: ["comfort","reach","comfort zone","house"], ans: "comfort zone", hint: "V" },
+  { t: ". What makes Bilbo such a compelling character is his gradual " },
+  { gap: true, opts: ["transformation","disappearance","failure","travel"], ans: "transformation", hint: "VI" },
+  { t: " from a timid, routine-loving hobbit into a " },
+  { gap: true, opts: ["brave","lazy","tall","frightened"], ans: "brave", hint: "VII" },
+  { t: " and resourceful adventurer. This character arc is, without doubt, the " },
+  { gap: true, opts: ["heart","end","beginning","flaw"], ans: "heart", hint: "VIII" },
+  { t: " of the novel. Furthermore, Tolkien's use of " },
+  { gap: true, opts: ["language","magic","dragons","maps"], ans: "language", hint: "IX" },
+  { t: " is nothing short of " },
+  { gap: true, opts: ["masterful","poor","simple","modern"], ans: "masterful", hint: "X" },
+  { t: ". His descriptions of Middle-earth are vivid and " },
+  { gap: true, opts: ["immersive","dull","brief","rushed"], ans: "immersive", hint: "XI" },
+  { t: ", making it easy for readers to lose themselves in the narrative. Some critics argue that the " },
+  { gap: true, opts: ["plot","style","language","setting"], ans: "plot", hint: "XII" },
+  { t: " is too simple or too " },
+  { gap: true, opts: ["linear","complex","confusing","long"], ans: "linear", hint: "XIII" },
+  { t: " for modern audiences; however, I would " },
+  { gap: true, opts: ["disagree","agree","suggest","advise"], ans: "disagree", hint: "XIV" },
+  { t: " with that assessment. The straightforwardness of the " },
+  { gap: true, opts: ["narrative","dragon","battle","map"], ans: "narrative", hint: "XV" },
+  { t: " is, in fact, one of its greatest " },
+  { gap: true, opts: ["strengths","weaknesses","flaws","problems"], ans: "strengths", hint: "XVI" },
+  { t: ". It allows Tolkien to focus on themes of " },
+  { gap: true, opts: ["courage","wealth","power","war"], ans: "courage", hint: "XVII" },
+  { t: ", loyalty, and self-discovery without unnecessary " },
+  { gap: true, opts: ["complexity","detail","beauty","action"], ans: "complexity", hint: "XVIII" },
+  { t: ". The villain Smaug is a genuinely " },
+  { gap: true, opts: ["menacing","friendly","weak","comic"], ans: "menacing", hint: "XIX" },
+  { t: " presence, and the Battle of the Five Armies is both thrilling and " },
+  { gap: true, opts: ["moving","boring","confusing","short"], ans: "moving", hint: "XX" },
+  { t: ". Overall, The Hobbit is a timeless " },
+  { gap: true, opts: ["classic","failure","mystery","poem"], ans: "classic", hint: "XXI" },
+  { t: " that continues to inspire readers of all " },
+  { gap: true, opts: ["ages","countries","languages","genders"], ans: "ages", hint: "XXII" },
+  { t: ". I would strongly " },
+  { gap: true, opts: ["recommend","avoid","criticise","dislike"], ans: "recommend", hint: "XXIII" },
+  { t: " it to anyone who enjoys adventure, rich world-building, and deeply human stories." }
+];
+
+function buildCloze() {
+  const container = document.getElementById('clozeText');
+  let gapIdx = 0;
+  clozeSegments.forEach((seg, i) => {
+    if (!seg.gap) {
+      container.appendChild(document.createTextNode(seg.t));
+    } else {
+      const sel = document.createElement('select');
+      sel.id = 'gap_' + gapIdx;
+      sel.dataset.ans = seg.ans;
+      const def = document.createElement('option');
+      def.value = ''; def.textContent = '[ ? ]';
+      sel.appendChild(def);
+      seg.opts.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o; opt.textContent = o;
+        sel.appendChild(opt);
+      });
+      container.appendChild(sel);
+      gapIdx++;
+    }
+  });
+}
+buildCloze();
+
+function checkCloze() {
+  let correct = 0, total = 0;
+  document.querySelectorAll('#clozeText select').forEach(sel => {
+    total++;
+    sel.classList.remove('correct-pick', 'wrong-pick');
+    if (sel.value === sel.dataset.ans) { correct++; sel.classList.add('correct-pick'); }
+    else if (sel.value !== '') { sel.classList.add('wrong-pick'); }
+  });
+  const sc = document.getElementById('clozeScore');
+  sc.style.display = 'block';
+  sc.textContent = `Score: ${correct} / ${total}`;
+}
+function resetCloze() {
+  document.querySelectorAll('#clozeText select').forEach(sel => {
+    sel.value = ''; sel.classList.remove('correct-pick','wrong-pick');
+  });
+  document.getElementById('clozeScore').style.display = 'none';
+}
+
+/* ════════════════════════════ SCRAMBLE DATA ════════════════════════════ */
+const sentences = [
+  "Although Bilbo was reluctant at first, he eventually agreed to join the dwarves on their dangerous quest.",
+  "After Gandalf outwitted the trolls, the company discovered a cache of enchanted swords in their cave.",
+  "Because the forest of Mirkwood was dark and treacherous, Gandalf warned the company to stay on the path.",
+  "When Bilbo stumbled upon the ring in the cave, he unknowingly found one of the most powerful objects in Middle-earth.",
+  "Since Thorin was consumed by dragon sickness, he refused to share the treasure with the people of Laketown.",
+  "Although Smaug was terrifyingly powerful, Bard the Bowman managed to slay him with a single black arrow.",
+  "Once the dragon had been defeated, various factions gathered at the Lonely Mountain to claim a share of the gold.",
+  "While the dwarves were imprisoned by the wood elves, Bilbo used the ring to move invisibly through the palace.",
+  "Because Bilbo gave the Arkenstone to Bard and Thranduil, Thorin felt deeply betrayed by his companion.",
+  "Even though Thorin died in battle, he reconciled with Bilbo and praised his bravery before drawing his last breath.",
+  "When the eagles arrived at the Battle of the Five Armies, they turned the tide in favour of the Free Peoples.",
+  "After returning to the Shire, Bilbo realised that his adventure had changed him in ways he could never have imagined."
+];
+
+function buildScramble() {
+  const container = document.getElementById('scrambleContainer');
+  sentences.forEach((sent, i) => {
+    const words = sent.replace(/[.,!?;]/g, m => ' ' + m).trim().split(/\s+/).filter(Boolean);
+    // Punctuation attached back
+    const cleanWords = sent.split(/\b/).filter(s => s.trim());
+    // Simple tokenise
+    const tokens = tokenise(sent);
+    const shuffled = [...tokens].sort(() => Math.random() - 0.5);
+
+    const div = document.createElement('div');
+    div.className = 'scramble-item';
+    div.dataset.correct = sent;
+    div.dataset.tokens = JSON.stringify(tokens);
+
+    div.innerHTML = `
+      <div class="num-label">SENTENCE ${i + 1}</div>
+      <div class="word-bank" id="bank_${i}"></div>
+      <div class="answer-area" id="answer_${i}"></div>
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+        <button class="speak-btn" onclick="speakSentence(${i})">🔊 Hear Correct Sentence</button>
+        <button class="speak-btn" onclick="resetScramble(${i})" style="font-size:0.78rem">↺ Reset</button>
+      </div>
+      <div class="check-msg" id="msg_${i}"></div>
+    `;
+    container.appendChild(div);
+
+    shuffled.forEach(w => {
+      const tok = document.createElement('span');
+      tok.className = 'word-token';
+      tok.textContent = w;
+      tok.onclick = () => moveToAnswer(tok, i);
+      document.getElementById('bank_' + i).appendChild(tok);
+    });
+  });
+}
+
+function tokenise(sent) {
+  return sent.match(/[\w']+|[.,!?;]/g) || [];
+}
+
+function moveToAnswer(tok, i) {
+  const answer = document.getElementById('answer_' + i);
+  const bank = document.getElementById('bank_' + i);
+  if (tok.parentElement === bank) {
+    answer.appendChild(tok);
+  } else {
+    bank.appendChild(tok);
+  }
+}
+
+function speakSentence(i) {
+  const sent = sentences[i];
+  speechSynthesis.cancel();
+  setTimeout(() => {
+    const utt = new SpeechSynthesisUtterance(sent);
+    utt.lang = 'en-US';
+    utt.rate = 0.92;
+    speechSynthesis.speak(utt);
+  }, 150);
+}
+
+function resetScramble(i) {
+  const bank = document.getElementById('bank_' + i);
+  const answer = document.getElementById('answer_' + i);
+  const tokens = JSON.parse(document.getElementById('scrambleContainer').children[i].dataset.tokens);
+  const shuffled = [...tokens].sort(() => Math.random() - 0.5);
+  bank.innerHTML = '';
+  answer.innerHTML = '';
+  const msg = document.getElementById('msg_' + i);
+  msg.style.display = 'none';
+  shuffled.forEach(w => {
+    const tok = document.createElement('span');
+    tok.className = 'word-token';
+    tok.textContent = w;
+    tok.onclick = () => moveToAnswer(tok, i);
+    bank.appendChild(tok);
+  });
+}
+
+function checkAllScramble() {
+  document.querySelectorAll('.scramble-item').forEach((item, i) => {
+    const answer = document.getElementById('answer_' + i);
+    const tokens = Array.from(answer.querySelectorAll('.word-token')).map(t => t.textContent);
+    const assembled = tokens.join(' ').replace(/\s([.,!?;])/g,'$1');
+    const correct = item.dataset.correct;
+    const msg = document.getElementById('msg_' + i);
+    msg.style.display = 'block';
+    if (assembled === correct) {
+      msg.style.background = 'rgba(58,106,32,0.2)';
+      msg.style.borderLeft = '3px solid #90d060';
+      msg.style.color = '#90d060';
+      msg.textContent = '✓ Correct!';
+    } else {
+      msg.style.background = 'rgba(122,26,16,0.2)';
+      msg.style.borderLeft = '3px solid #f08070';
+      msg.style.color = '#f08070';
+      msg.textContent = '✗ Not quite. Click 🔊 to hear the correct sentence.';
+    }
+  });
+}
+buildScramble();
+
+
+</script>
+</body>
+</html>
